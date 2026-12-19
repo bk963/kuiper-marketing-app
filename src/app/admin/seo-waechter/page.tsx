@@ -34,6 +34,8 @@ export default async function SeoWaechterPage() {
   const sumK = rows.reduce((a: number, r: any) => a + (r.klicks || 0), 0);
   const sumKb = rows.reduce((a: number, r: any) => a + (r.klicks_basis || 0), 0);
   const schlecht = rows.filter((r: any) => r.status === 'alarm' || r.status === 'warn');
+  const ref = Object.fromEntries(topics.map((t: any) => [t.gruppe, t]));
+  const refK = topics.reduce((a: number, t: any) => a + (t.ref_klicks || 0), 0);
 
   return (
     <div className="max-w-7xl">
@@ -49,13 +51,14 @@ export default async function SeoWaechterPage() {
         <div className="rounded-xl bg-white border p-4"><div className="text-xs text-slate-500">Klicks diese Woche</div><div className="text-2xl font-extrabold">{sumK}</div><div className="text-xs text-slate-500">Ø {sumKb.toFixed(0)} · {delta(sumK, sumKb)}</div></div>
         <div className="rounded-xl bg-white border p-4"><div className="text-xs text-slate-500">Themen mit Verlust</div><div className={`text-2xl font-extrabold ${schlecht.length ? 'text-red-600' : 'text-emerald-600'}`}>{schlecht.length}</div><div className="text-xs text-slate-500">von {rows.length}</div></div>
         <div className="rounded-xl bg-white border p-4"><div className="text-xs text-slate-500">Themen im Plus</div><div className="text-2xl font-extrabold text-sky-600">{rows.filter((r: any) => r.status === 'steigt').length}</div></div>
-        <div className="rounded-xl bg-white border p-4"><div className="text-xs text-slate-500">Beobachtete Themen</div><div className="text-2xl font-extrabold">{topics.filter((t: any) => t.aktiv).length}</div><div className="text-xs text-slate-500">Muster in mkt_seo_topics</div></div>
+        <div className="rounded-xl bg-white border p-4"><div className="text-xs text-slate-500">Klicks/Woche vor dem Umzug</div><div className="text-2xl font-extrabold">{refK.toFixed(0)}</div><div className="text-xs text-red-600 font-semibold">jetzt {delta(sumK, refK)} (Juni/Juli 2026, brandschutzdozenten.de)</div></div>
+        <div className="rounded-xl bg-white border p-4 hidden"><div className="text-xs text-slate-500">Beobachtete Themen</div><div className="text-2xl font-extrabold">{topics.filter((t: any) => t.aktiv).length}</div><div className="text-xs text-slate-500">Muster in mkt_seo_topics</div></div>
       </div>
 
       <div className="overflow-x-auto rounded-xl border bg-white">
         <table className="w-full text-sm">
           <thead className="bg-slate-50 text-slate-500 text-xs uppercase tracking-wide">
-            <tr><th className="text-left p-3">Thema</th><th className="p-3">Status</th><th className="text-right p-3">Klicks</th><th className="text-right p-3">Einblendungen</th><th className="text-right p-3">Position</th><th className="text-left p-3">Verlauf (Klicks)</th><th className="text-left p-3">Hinweis · Top-Suchen · Top-Seiten</th></tr>
+            <tr><th className="text-left p-3">Thema</th><th className="p-3">Status</th><th className="text-right p-3">Klicks</th><th className="text-right p-3">Einblendungen</th><th className="text-right p-3">Position</th><th className="text-right p-3">Vor Umzug<br/><span className="normal-case font-normal">Klicks/Woche</span></th><th className="text-left p-3">Verlauf (Klicks)</th><th className="text-left p-3">Hinweis · Top-Suchen · Top-Seiten</th></tr>
           </thead>
           <tbody>
             {rows.map((r: any) => {
@@ -69,6 +72,7 @@ export default async function SeoWaechterPage() {
                   <td className="p-3 text-right tabular-nums">{r.klicks}<div className="text-xs text-slate-400">Ø {Number(r.klicks_basis).toFixed(1)} · {delta(r.klicks, r.klicks_basis)}</div></td>
                   <td className="p-3 text-right tabular-nums">{r.impr.toLocaleString('de-DE')}<div className="text-xs text-slate-400">Ø {Math.round(r.impr_basis).toLocaleString('de-DE')} · {delta(r.impr, r.impr_basis)}</div></td>
                   <td className="p-3 text-right tabular-nums">{Number(r.pos).toFixed(1)}<div className="text-xs text-slate-400">Ø {Number(r.pos_basis).toFixed(1)}</div></td>
+                  <td className="p-3 text-right tabular-nums">{ref[r.gruppe]?.ref_klicks ?? '–'}<div className={`text-xs ${r.klicks < (ref[r.gruppe]?.ref_klicks || 0) * 0.7 ? 'text-red-600 font-semibold' : 'text-slate-400'}`}>{ref[r.gruppe]?.ref_klicks ? delta(r.klicks, ref[r.gruppe].ref_klicks) : ''} · Pos {ref[r.gruppe]?.ref_pos ?? '–'}</div></td>
                   <td className="p-3"><div className="flex items-end gap-0.5 h-8">{v.map((x: any, i: number) => <span key={i} title={`${x.datum}: ${x.klicks} Klicks`} className="w-1.5 rounded-sm bg-sky-400" style={{ height: `${Math.max(6, ((x.klicks || 0) / max) * 100)}%` }} />)}</div></td>
                   <td className="p-3 text-xs text-slate-600 max-w-md">
                     {r.hinweis && <div className="font-semibold text-slate-800 mb-1">{r.hinweis}</div>}
