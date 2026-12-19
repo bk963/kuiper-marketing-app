@@ -23,6 +23,7 @@ const NAV: NavItem[] = [
   { href: '/admin/leads', label: 'Leads', icon: '👥' },
   { href: '/admin/traffic', label: 'Traffic', icon: '📈' },
   { href: '/admin/seo', label: 'SEO', icon: '🔍' },
+  { href: '/admin/seo-waechter', label: 'SEO-Wächter', icon: '🚨' },
   { href: '/admin/ads', label: 'Ads', icon: '🎯' },
   { href: '/admin/conversions', label: 'Conversions', icon: '💰' },
   { href: '/admin/clarity', label: 'Verhalten (Clarity)', icon: '🖱️' },

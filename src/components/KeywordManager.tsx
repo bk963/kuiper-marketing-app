@@ -2,10 +2,10 @@
 import { useState } from 'react';
 
 type KW = { id: string; keyword: string; gruppe: string; aktiv: boolean };
-const GRUPPEN = ['sifa', 'bsb', 'pflege', 'lokal', 'kosten', 'sonstige'];
-const GLABEL: Record<string, string> = { sifa: 'SiFa', bsb: 'Brandschutz', pflege: 'Pflege', lokal: 'Lokal/NRW', kosten: 'Kosten', sonstige: 'Sonstige' };
+const GRUPPEN = ['sifa', 'bsb', 'bso', 'bsh', 'evakuierung', 'pflege', 'lokal', 'kosten', 'sonstige'];
+const GLABEL: Record<string, string> = { sifa: 'SiFa', bsb: 'Brandschutz', bso: 'Brandschutzordnung', bsh: 'Brandschutzhelfer', evakuierung: 'Evakuierung', pflege: 'Pflege', lokal: 'Lokal/NRW', kosten: 'Kosten', sonstige: 'Sonstige' };
 const GCOLOR: Record<string, string> = {
-  sifa: 'bg-sky-100 text-sky-800', bsb: 'bg-amber-100 text-amber-800', pflege: 'bg-emerald-100 text-emerald-800',
+  sifa: 'bg-sky-100 text-sky-800', bsb: 'bg-amber-100 text-amber-800', bso: 'bg-red-100 text-red-800', bsh: 'bg-orange-100 text-orange-800', evakuierung: 'bg-lime-100 text-lime-800', pflege: 'bg-emerald-100 text-emerald-800',
   lokal: 'bg-violet-100 text-violet-800', kosten: 'bg-rose-100 text-rose-800', sonstige: 'bg-slate-100 text-slate-700',
 };
 

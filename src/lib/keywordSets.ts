@@ -17,7 +17,7 @@ export const FALLBACK_KEYWORDS: { keyword: string; gruppe: string }[] = [
   { keyword: 'externer brandschutzbeauftragter pflegeheim', gruppe: 'pflege' },
 ];
 
-export const GRUPPEN = ['sifa', 'bsb', 'pflege', 'lokal', 'kosten', 'sonstige'] as const;
+export const GRUPPEN = ['sifa', 'bsb', 'bso', 'bsh', 'evakuierung', 'pflege', 'lokal', 'kosten', 'sonstige'] as const;
 
 export async function getKeywordRows(opts?: { gruppe?: string; onlyActive?: boolean }): Promise<KeywordRow[]> {
   try {
